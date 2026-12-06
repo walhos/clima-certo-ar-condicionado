@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Clima Certo — manutenção de ar-condicionado</title>
+  <meta name="description" content="Manutenção, higienização e PMOC para ar-condicionado. Role para atravessar o mundo do ar limpo." />
+  <meta name="theme-color" content="#F7F1E6" />
+  <style>
+    :root, .sw-root {
+      --sw-bg: #F7F1E6;
+      --sw-ink: #20262B;
+      --sw-ink-soft: #6E6659;
+      --sw-accent: #2E9E8F;
+      --sw-font-display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      --sw-font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    html, body { margin: 0; background: #F7F1E6; }
+    #world { min-height: 100vh; }
+    .credito {
+      position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+      z-index: 400; font: 11px/1 var(--sw-font-body, system-ui);
+      color: #6E6659; opacity: .55; pointer-events: none; letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+  <div class="credito">demonstração · scroll-world</div>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Clima Certo', href: '#top' },
+      cta: { label: 'Agendar visita', href: '#contato' },
+      hint: 'role para entrar no mundo do ar',
+      diveScroll: 1.4,
+      connScroll: 0.9,
+      crossfade: 0.18,
+      sections: [
+        {
+          id: 'inicio', label: 'O mundo do ar',
+          still: 'assets/scene-01.svg',
+          accent: '#2E9E8F',
+          linger: 0.35,
+          eyebrow: 'Climatização residencial e comercial',
+          title: 'Seu ar-condicionado trabalhando em silêncio.',
+          body: 'Instalação, manutenção e higienização com laudo técnico. Sem obra, sem susto na conta de luz.',
+          tags: ['Instalação', 'Preventiva', 'Corretiva'],
+        },
+        {
+          id: 'diagnostico', label: 'Diagnóstico',
+          still: 'assets/scene-02.svg',
+          accent: '#5FB4D8',
+          linger: 0.4,
+          eyebrow: 'Primeiro, entender',
+          title: 'A gente escuta o aparelho.',
+          body: 'Pressão, corrente, vazão e temperatura medidas no local. Você recebe o diagnóstico e o orçamento antes de qualquer serviço.',
+          tags: ['Visita técnica', 'Orçamento claro'],
+        },
+        {
+          id: 'preventiva', label: 'Preventiva',
+          still: 'assets/scene-03.svg',
+          accent: '#C98F63',
+          linger: 0.4,
+          eyebrow: 'Manutenção programada',
+          title: 'Preventiva que evita o conserto caro.',
+          body: 'Limpeza de filtros, serpentinas e dreno, checagem de gás e elétrica. Plano mensal, trimestral ou semestral.',
+          tags: ['Plano PMOC', 'Checklist assinado'],
+        },
+        {
+          id: 'higienizacao', label: 'Higienização',
+          still: 'assets/scene-04.svg',
+          accent: '#7FD3B5',
+          linger: 0.45,
+          eyebrow: 'Qualidade do ar',
+          title: 'Ar limpo de verdade, não só com cheirinho.',
+          body: 'Higienização profunda com produtos certificados e proteção bactericida. Indicado para casas, clínicas e restaurantes.',
+          tags: ['Anti-mofo', 'Certificado'],
+        },
+        {
+          id: 'contato', label: 'Contrato',
+          still: 'assets/scene-05.svg',
+          accent: '#E8836B',
+          linger: 0.5,
+          eyebrow: 'O ano inteiro',
+          title: 'PMOC em dia, conforto sem interrupção.',
+          body: 'Um contrato cobre todos os aparelhos, com visitas programadas, relatórios e prioridade no atendimento.',
+          tags: ['Cobertura total', 'Relatório digital'],
+          cta: {
+            primary: { label: 'Pedir proposta', href: '#contato' },
+            secondary: { label: 'Falar no WhatsApp', href: '#contato' }
+          }
+        }
+      ],
+      connectors: [],
+    });
+  </script>
+</body>
+</html>

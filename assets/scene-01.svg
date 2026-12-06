@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Casa em miniatura com unidade de ar-condicionado e brisa azul">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F1E5"/><stop offset="1" stop-color="#EFE4D2"/>
+    </linearGradient>
+    <linearGradient id="wall1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF6EC"/><stop offset="1" stop-color="#EADDC7"/>
+    </linearGradient>
+    <linearGradient id="roof1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F8F82"/><stop offset="1" stop-color="#237267"/>
+    </linearGradient>
+    <linearGradient id="unit1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DCEFF4"/><stop offset="1" stop-color="#B9DCE6"/>
+    </linearGradient>
+    <filter id="soft1" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#8A7250" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky1)"/>
+  <circle cx="1280" cy="190" r="92" fill="#F6C97A" opacity="0.55"/>
+  <circle cx="1280" cy="190" r="64" fill="#F6C97A" opacity="0.65"/>
+  <ellipse cx="800" cy="850" rx="620" ry="110" fill="#DFCFB6" opacity="0.55"/>
+
+  <g filter="url(#soft1)">
+    <!-- house -->
+    <polygon points="420,560 840,560 840,800 420,800" fill="url(#wall1)"/>
+    <polygon points="420,560 640,440 1060,440 840,560" fill="#F3E8D5"/>
+    <polygon points="640,440 1060,440 1060,680 840,800 840,560" fill="#E7D8C0"/>
+    <polygon points="420,560 640,440 640,680 420,800" fill="#EEE1CB"/>
+    <polygon points="640,440 1060,440 1000,400 580,400" fill="url(#roof1)"/>
+    <polygon points="840,400 1000,400 1060,440 840,440" fill="#1C5E55"/>
+
+    <!-- windows -->
+    <polygon points="700,610 800,610 800,690 700,690" fill="#9CCBD6"/>
+    <polygon points="700,610 750,580 850,580 800,610" fill="#C4E3EA"/>
+    <polygon points="820,610 900,610 900,690 820,690" fill="#8FC3D0"/>
+    <polygon points="820,610 860,586 940,586 900,610" fill="#B8DCE6"/>
+
+    <!-- door -->
+    <polygon points="480,640 560,640 560,790 480,790" fill="#C98F63"/>
+    <circle cx="545" cy="720" r="6" fill="#7A5133"/>
+
+    <!-- outdoor unit -->
+    <rect x="940" y="640" width="210" height="150" rx="18" fill="url(#unit1)"/>
+    <rect x="955" y="655" width="180" height="120" rx="12" fill="#A9D2DE"/>
+    <circle cx="1045" cy="715" r="44" fill="#E9F6F9"/>
+    <circle cx="1045" cy="715" r="30" fill="#7FB9CB"/>
+    <g stroke="#5E9DB2" stroke-width="5" stroke-linecap="round">
+      <line x1="1045" y1="689" x2="1045" y2="741"/>
+      <line x1="1019" y1="715" x2="1071" y2="715"/>
+      <line x1="1027" y1="697" x2="1063" y2="733"/>
+      <line x1="1063" y1="697" x2="1027" y2="733"/>
+    </g>
+    <rect x="955" y="760" width="180" height="12" rx="6" fill="#8FBFCC" opacity="0.6"/>
+  </g>
+
+  <!-- breeze -->
+  <g fill="none" stroke="#5FB4D8" stroke-linecap="round" opacity="0.85">
+    <path d="M780 860 C 900 860 940 800 1040 800" stroke-width="10"/>
+    <path d="M760 900 C 910 905 980 840 1120 840" stroke-width="8" opacity="0.65"/>
+    <path d="M800 940 C 960 945 1040 885 1200 885" stroke-width="6" opacity="0.45"/>
+  </g>
+  <g fill="#8FD0E6" opacity="0.7">
+    <circle cx="700" cy="360" r="7"/><circle cx="760" cy="300" r="4"/><circle cx="880" cy="250" r="6"/>
+    <circle cx="1160" cy="330" r="5"/><circle cx="1240" cy="420" r="4"/>
+  </g>
+</svg>
