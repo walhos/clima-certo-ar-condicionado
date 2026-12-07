@@ -359,6 +359,13 @@ button {
   z-index: 1;
 }
 
+/* Reserva a coluna da rail: o modelo nunca fica sob as etapas clicáveis. */
+@media (min-width: 981px) {
+  .stage-canvas {
+    inset-inline-end: 268px;
+  }
+}
+
 #scene {
   display: block;
   width: 100%;
@@ -842,7 +849,7 @@ button {
 .thermo-tick-cool { right: 0; }
 
 .thermo-target {
-  margin-top: 14px;
+  margin-top: 30px;
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.14em;
@@ -1512,10 +1519,6 @@ button {
     margin-top: 8px;
     font-size: 12px;
     line-height: 1.55;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   .service-scope {
@@ -1574,12 +1577,12 @@ button {
   }
 
   .thermo-target {
-    margin-top: 10px;
+    margin-top: 30px;
     font-size: 8px;
   }
 
   .thermal-panel {
-    padding: calc(var(--header-h) + 118px) var(--gutter) 36px;
+    padding: calc(var(--header-h) + 132px) var(--gutter) 36px;
     align-content: start;
   }
 
@@ -1592,10 +1595,6 @@ button {
     margin-top: 12px;
     font-size: 12px;
     line-height: 1.55;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   .stats {

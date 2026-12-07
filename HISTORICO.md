@@ -34,3 +34,27 @@
 ### Pendências / próximos ciclos
 - Auditoria independente do `eng review` (visual, funcional, WebGL/scroll e a11y).
 - Publicação (push + GitHub Pages) pelo `eng devops`.
+
+## Ciclo 2 — Correção de 5 bugs visuais apontados na inspeção
+- **Data:** 2026-12-07
+- **Origem:** inspeção do chefe sobre os 5 prints do Ciclo 1.
+
+### Correções
+1. **Clipping no estado fechado:** serpentina, filtros, turbina, PCB e chicotes recuados em Z (fins com profundidade 0,36 → 0,24; `coil.z -0,01`; `filters.z 0,09`; `turbine.z -0,02`; `pcb.z 0,04`; `panelBack.z 0,117`). A barra solta acima do topo (`shellEdge` em `y 0,3` atravessando a tampa) foi removida. Medição em espaço local: maior Z interno = `0,110` contra face interna da tampa em `0,125` → 15 mm de folga, sem interseção nem z-fighting.
+2. **Rail sobre o 3D (desktop):** `.stage-canvas` passou a reservar `268px` à direita em `min-width: 981px`. Canvas útil de `639×915`, rail começa em `1178px` e o modelo termina em `1080px` (91 px de respiro). Zero sobreposição em todos os estágios.
+3. **Vista explodida cortando peças:** câmera deixou de usar `fit` fixo por aspecto e passou a medir a caixa real das peças (`measureBox(0/1)`), calculando por estágio a distância que mantém todos os cantos dentro de `0,86` de NDC (`fitDistance`). A distância interpola com a abertura (`closedDistance` → `openDistance`), então a vista explodida recua o suficiente em 1440 e 375. Alvo do estágio 04 recentrado (`[0, -0,02, 0,14]`).
+4. **Colisão no HUD térmico:** legenda da barra (`32 / 24 / 21`) e linha `ALVO 21.0 °C` agora em linhas distintas — `margin-top` do `.thermo-target` de `14px → 30px` (mobile `10px → 30px`). Folga medida: desktop 10,6 px, mobile 10,7 px, em todo o range 32 → 21. No mobile o painel térmico ganhou `padding-top` `118px → 132px` para o HUD não encostar no título (17 px de respiro).
+5. **Texto truncado no mobile:** removidos os `-webkit-line-clamp`/`overflow: hidden` dos parágrafos de serviço e do `.thermal-lede` em ≤980px. Varredura de todos os `p/h1/h2/h3/li` em 375px nos 6 estágios e no Ato 2: nenhum elemento com `scrollHeight > clientHeight` + `overflow: hidden`.
+
+### QA executado (pós-correção)
+- **Desktop 1440×915:** `diagnostics = []`; `overflowX = 0`; canvas `639×915`; modelo fechado `441×221` px dentro do canvas (margens 107/91); explodido `492×306` px (margens 105/42); rail e anotações sem cruzar o palco (anotações entre `x 674–1095`, rail em `1178`); HUD `32.0 °C` e `ALVO 21.0 °C` separados.
+- **Mobile 375×844:** `clientWidth = 375`; `overflowX = 0`; nenhum texto cortado nos 6 estágios; HUD térmico com 10,7 px entre ticks e alvo e 17 px até o `h2`; conteúdo do painel térmico termina em `691px` (153 px de folga).
+- **Recaptura:** os 5 prints foram substituídos e foi adicionado `prints/desktop-1440-thermal-hot.png` (início do Ato 2, 32 °C).
+
+### Evidências (ignoradas no git)
+- `prints/desktop-1440-hero.png`
+- `prints/desktop-1440-exploded.png`
+- `prints/desktop-1440-thermal.png`
+- `prints/desktop-1440-thermal-hot.png` *(novo)*
+- `prints/mobile-375-hero.png`
+- `prints/mobile-375-exploded.png`

@@ -493,15 +493,14 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   /* ---------- carcaça ---------- */
 
   const shell = roundBox(root, 1.9, 0.6, 0.34, 0.055, M.shell, [0, 0, -0.045]);
-  box(root, 1.8, 0.48, 0.012, M.panelBack, [0, 0, 0.124]);
-  box(root, 1.86, 0.012, 0.3, M.shellEdge, [0, 0.3, -0.05]);
+  box(root, 1.8, 0.48, 0.012, M.panelBack, [0, 0, 0.117]);
   box(root, 1.9, 0.014, 0.02, M.shellEdge, [0, -0.302, 0.115]);
 
   const panelPivot = new THREE.Group();
   panelPivot.position.set(0, 0.276, 0.142);
   root.add(panelPivot);
   const panel = roundBox(panelPivot, 1.85, 0.53, 0.034, 0.018, M.panel, [0, -0.262, 0]);
-  box(panelPivot, 1.74, 0.006, 0.004, M.shellEdge, [0, -0.008, 0.119]);
+  box(panelPivot, 1.74, 0.006, 0.004, M.shellEdge, [0, -0.008, 0.0185]);
   reg(panelPivot, [0, 0, 0], [-1.24, 0, 0], 0);
 
   const lidPivot = new THREE.Group();
@@ -632,7 +631,7 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   M.filter.map = filterTexture;
 
   const filters = new THREE.Group();
-  filters.position.set(0, 0.045, 0.108);
+  filters.position.set(0, 0.045, 0.09);
   root.add(filters);
 
   const makeFilter = (x, sign) => {
@@ -654,11 +653,11 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   /* ---------- evaporador ---------- */
 
   const coil = new THREE.Group();
-  coil.position.set(-0.16, -0.015, 0.055);
+  coil.position.set(-0.16, -0.015, -0.01);
   root.add(coil);
 
   for (let i = 0; i < 13; i += 1) {
-    box(coil, 0.006, 0.29, 0.36, M.alu, [-0.48 + i * 0.08, 0, 0]);
+    box(coil, 0.006, 0.29, 0.24, M.alu, [-0.48 + i * 0.08, 0, 0]);
   }
   for (let i = 0; i < 5; i += 1) {
     cylX(coil, 0.0125, 1.06, M.copper, [0, -0.09 + i * 0.045, 0.048]);
@@ -666,7 +665,7 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   for (let i = 0; i < 2; i += 1) {
     const bend = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.0125, 7, 14, Math.PI), M.copper);
     bend.rotation.y = Math.PI / 2;
-    bend.position.set(0.535, -0.0675 + i * 0.09, 0.093);
+    bend.position.set(0.535, -0.0675 + i * 0.09, 0.058);
     coil.add(bend);
   }
   const manifold = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.32, 12), M.copperDark);
@@ -677,7 +676,7 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   /* ---------- turbina ---------- */
 
   const turbineCarrier = new THREE.Group();
-  turbineCarrier.position.set(0, -0.155, 0.085);
+  turbineCarrier.position.set(0, -0.155, -0.02);
   root.add(turbineCarrier);
   const turbine = new THREE.Group();
   turbineCarrier.add(turbine);
@@ -699,7 +698,7 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   /* ---------- placa inverter ---------- */
 
   const pcb = new THREE.Group();
-  pcb.position.set(0.6, 0.0, 0.1);
+  pcb.position.set(0.6, 0.0, 0.04);
   root.add(pcb);
   box(pcb, 0.38, 0.3, 0.014, M.pcb, [0, 0, 0]);
   box(pcb, 0.1, 0.1, 0.02, M.chip, [-0.1, 0.07, 0.014]);
@@ -728,7 +727,7 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   ]);
   const wire1 = new THREE.Mesh(new THREE.TubeGeometry(wireCurve([-0.16, 0.13, 0.02], [-0.25, 0.22, -0.02], [-0.42, 0.2, 0.05]), 10, 0.006, 4, false), wireMatA);
   pcb.add(wire1);
-  const wire2 = new THREE.Mesh(new THREE.TubeGeometry(wireCurve([-0.14, 0.12, 0.02], [-0.2, 0.18, 0.06], [-0.38, 0.12, 0.1]), 10, 0.006, 4, false), wireMatB);
+  const wire2 = new THREE.Mesh(new THREE.TubeGeometry(wireCurve([-0.14, 0.12, 0.0], [-0.2, 0.18, 0.03], [-0.38, 0.12, 0.05]), 10, 0.006, 4, false), wireMatB);
   pcb.add(wire2);
   reg(pcb, [0.48, 0.12, 0.44], [0, -0.38, 0], 0.1);
 
@@ -807,7 +806,7 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
     { p: [1.12, 0.72, 4.55], t: [0, 0.01, 0] },
     { p: [0.9, 0.3, 2.9], t: [0.54, -0.01, 0.3] },
     { p: [-0.32, 0.52, 3.25], t: [0.0, 0.0, 0.24] },
-    { p: [-1.38, 0.4, 3.55], t: [-0.36, -0.1, 0.14] },
+    { p: [-1.38, 0.4, 3.55], t: [0.0, -0.02, 0.14] },
     { p: [1.3, 0.26, 3.15], t: [0.58, 0.0, 0.3] },
     { p: [0.14, 0.4, 4.35], t: [0, 0.02, 0.04] },
   ];
@@ -815,43 +814,14 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   const currentTarget = new THREE.Vector3();
   const desiredPos = new THREE.Vector3();
   const desiredTarget = new THREE.Vector3();
-  let fit = 1;
   let firstFrame = true;
   let stage = 0;
   let progress = 0;
   let activeScene = true;
   let spin = 0;
-
-  const applyCamera = (index, immediate) => {
-    const shot = SHOTS[clamp(index, 0, 5)];
-    const baseP = new THREE.Vector3(shot.p[0], shot.p[1], shot.p[2]);
-    const baseT = new THREE.Vector3(shot.t[0], shot.t[1], shot.t[2]);
-    const dir = baseP.clone().sub(baseT).normalize();
-    const distance = baseP.distanceTo(baseT) * fit;
-    desiredPos.copy(baseT).addScaledVector(dir, distance);
-    desiredTarget.copy(baseT);
-    if (window.innerWidth <= 980) desiredTarget.y -= 0.34;
-    if (immediate) {
-      camera.position.copy(desiredPos);
-      currentTarget.copy(desiredTarget);
-    }
-  };
-
-  const resize = () => {
-    const w = Math.max(1, wrap.clientWidth);
-    const h = Math.max(1, wrap.clientHeight);
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    const aspect = w / h;
-    fit = clamp(1.02 / aspect, 1, 1.9);
-    applyCamera(stage, true);
-  };
-
-  const ro = new ResizeObserver(resize);
-  ro.observe(wrap);
-  resize();
-  applyCamera(0, true);
+  let openAmount = 0;
+  let closedDistance = [];
+  let openDistance = [];
 
   const layoutParts = (open) => {
     for (const part of parts) {
@@ -865,6 +835,104 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
     }
   };
 
+  /* A câmera é ajustada pela caixa real das peças: fechada e 100% aberta.
+     A distância interpola com a abertura, garantindo margem em 1440 e 375. */
+  const boxCorners = (min, max) => {
+    const corners = [];
+    for (const x of [min.x, max.x]) {
+      for (const y of [min.y, max.y]) {
+        for (const z of [min.z, max.z]) corners.push(new THREE.Vector3(x, y, z));
+      }
+    }
+    return corners;
+  };
+
+  const measureBox = (open) => {
+    layoutParts(open);
+    root.updateMatrixWorld(true);
+    const box = new THREE.Box3();
+    for (const child of root.children) {
+      if (child !== particles && child !== shadow) box.expandByObject(child);
+    }
+    return box;
+  };
+
+  const CLOSED_BOX = measureBox(0);
+  const CLOSED_CORNERS = boxCorners(CLOSED_BOX.min, CLOSED_BOX.max);
+  const OPEN_BOX = measureBox(1);
+  const OPEN_CORNERS = boxCorners(OPEN_BOX.min, OPEN_BOX.max);
+  layoutParts(0);
+
+  const shotTarget = (index) => {
+    const shot = SHOTS[clamp(index, 0, 5)];
+    const target = new THREE.Vector3(shot.t[0], shot.t[1], shot.t[2]);
+    if (window.innerWidth <= 980) target.y -= 0.34;
+    return target;
+  };
+
+  const fitDistance = (index, corners, margin) => {
+    const shot = SHOTS[clamp(index, 0, 5)];
+    const target = shotTarget(index);
+    const dir = new THREE.Vector3(shot.p[0], shot.p[1], shot.p[2]).sub(target).normalize();
+    let distance = new THREE.Vector3(shot.p[0], shot.p[1], shot.p[2]).distanceTo(target);
+    for (let guard = 0; guard < 80; guard += 1) {
+      camera.position.copy(target).addScaledVector(dir, distance);
+      camera.lookAt(target);
+      camera.updateMatrixWorld(true);
+      let maxX = 0;
+      let maxY = 0;
+      for (const corner of corners) {
+        const ndc = corner.clone().project(camera);
+        maxX = Math.max(maxX, Math.abs(ndc.x));
+        maxY = Math.max(maxY, Math.abs(ndc.y));
+      }
+      if (maxX <= margin && maxY <= margin) break;
+      distance *= 1.045;
+    }
+    return distance;
+  };
+
+  const measureShots = () => {
+    closedDistance = [];
+    openDistance = [];
+    for (let i = 0; i < SHOTS.length; i += 1) {
+      closedDistance[i] = fitDistance(i, CLOSED_CORNERS, 0.86);
+      openDistance[i] = fitDistance(i, OPEN_CORNERS, 0.86);
+    }
+  };
+
+  const applyCamera = (index, immediate, open = openAmount) => {
+    const shotIndex = clamp(index, 0, 5);
+    const shot = SHOTS[shotIndex];
+    const target = shotTarget(shotIndex);
+    const dir = new THREE.Vector3(shot.p[0], shot.p[1], shot.p[2]).sub(target).normalize();
+    const from = closedDistance[shotIndex] || 4;
+    const to = openDistance[shotIndex] || 4;
+    const distance = from + (to - from) * clamp(open, 0, 1);
+    desiredPos.copy(target).addScaledVector(dir, distance);
+    desiredTarget.copy(target);
+    if (immediate) {
+      camera.position.copy(desiredPos);
+      currentTarget.copy(desiredTarget);
+      camera.lookAt(currentTarget);
+      camera.updateMatrixWorld(true);
+    }
+  };
+
+  const resize = () => {
+    const w = Math.max(1, wrap.clientWidth);
+    const h = Math.max(1, wrap.clientHeight);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    measureShots();
+    applyCamera(stage, true);
+  };
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(wrap);
+  resize();
+
   const clock = new THREE.Clock();
 
   const render = () => {
@@ -873,9 +941,10 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
     if (!activeScene || document.hidden) return;
 
     const open = smoothstep(0.07, 0.42, progress) * (1 - smoothstep(0.93, 1, progress));
+    openAmount = open;
     layoutParts(open);
 
-    applyCamera(stage, false);
+    applyCamera(stage, false, open);
     const damp = reduceMotion ? 1 : 1 - Math.exp(-dt * 4.2);
     camera.position.lerp(desiredPos, damp);
     currentTarget.lerp(desiredTarget, damp);
