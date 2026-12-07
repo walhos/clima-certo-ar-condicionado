@@ -4,99 +4,359 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Clima Certo — manutenção de ar-condicionado</title>
-  <meta name="description" content="Manutenção, higienização e PMOC para ar-condicionado. Role para atravessar o mundo do ar limpo." />
-  <meta name="theme-color" content="#F7F1E6" />
-  <style>
-    :root, .sw-root {
-      --sw-bg: #F7F1E6;
-      --sw-ink: #20262B;
-      --sw-ink-soft: #6E6659;
-      --sw-accent: #2E9E8F;
-      --sw-font-display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-      --sw-font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+  <meta name="description" content="Manutenção, higienização e PMOC para Split Inverter. Role para abrir o aparelho e atravessar a experiência térmica de 32 °C a 21 °C." />
+  <meta name="theme-color" content="#080B10" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
     }
-    html, body { margin: 0; background: #F7F1E6; }
-    #world { min-height: 100vh; }
-    .credito {
-      position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
-      z-index: 400; font: 11px/1 var(--sw-font-body, system-ui);
-      color: #6E6659; opacity: .55; pointer-events: none; letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-  </style>
+  </script>
 </head>
 <body>
-  <div id="top"></div>
-  <div id="world"></div>
-  <div class="credito">demonstração · scroll-world</div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <script src="scrub-engine.js"></script>
-  <script>
-    mountScrollWorld(document.getElementById('world'), {
-      brand: { name: 'Clima Certo', href: '#top' },
-      cta: { label: 'Agendar visita', href: '#contato' },
-      hint: 'role para entrar no mundo do ar',
-      diveScroll: 1.4,
-      connScroll: 0.9,
-      crossfade: 0.18,
-      sections: [
-        {
-          id: 'inicio', label: 'O mundo do ar',
-          still: 'assets/scene-01.svg',
-          accent: '#2E9E8F',
-          linger: 0.35,
-          eyebrow: 'Climatização residencial e comercial',
-          title: 'Seu ar-condicionado trabalhando em silêncio.',
-          body: 'Instalação, manutenção e higienização com laudo técnico. Sem obra, sem susto na conta de luz.',
-          tags: ['Instalação', 'Preventiva', 'Corretiva'],
-        },
-        {
-          id: 'diagnostico', label: 'Diagnóstico',
-          still: 'assets/scene-02.svg',
-          accent: '#5FB4D8',
-          linger: 0.4,
-          eyebrow: 'Primeiro, entender',
-          title: 'A gente escuta o aparelho.',
-          body: 'Pressão, corrente, vazão e temperatura medidas no local. Você recebe o diagnóstico e o orçamento antes de qualquer serviço.',
-          tags: ['Visita técnica', 'Orçamento claro'],
-        },
-        {
-          id: 'preventiva', label: 'Preventiva',
-          still: 'assets/scene-03.svg',
-          accent: '#C98F63',
-          linger: 0.4,
-          eyebrow: 'Manutenção programada',
-          title: 'Preventiva que evita o conserto caro.',
-          body: 'Limpeza de filtros, serpentinas e dreno, checagem de gás e elétrica. Plano mensal, trimestral ou semestral.',
-          tags: ['Plano PMOC', 'Checklist assinado'],
-        },
-        {
-          id: 'higienizacao', label: 'Higienização',
-          still: 'assets/scene-04.svg',
-          accent: '#7FD3B5',
-          linger: 0.45,
-          eyebrow: 'Qualidade do ar',
-          title: 'Ar limpo de verdade, não só com cheirinho.',
-          body: 'Higienização profunda com produtos certificados e proteção bactericida. Indicado para casas, clínicas e restaurantes.',
-          tags: ['Anti-mofo', 'Certificado'],
-        },
-        {
-          id: 'contato', label: 'Contrato',
-          still: 'assets/scene-05.svg',
-          accent: '#E8836B',
-          linger: 0.5,
-          eyebrow: 'O ano inteiro',
-          title: 'PMOC em dia, conforto sem interrupção.',
-          body: 'Um contrato cobre todos os aparelhos, com visitas programadas, relatórios e prioridade no atendimento.',
-          tags: ['Cobertura total', 'Relatório digital'],
-          cta: {
-            primary: { label: 'Pedir proposta', href: '#contato' },
-            secondary: { label: 'Falar no WhatsApp', href: '#contato' }
-          }
-        }
-      ],
-      connectors: [],
-    });
-  </script>
+  <header class="site-header" id="topo">
+    <div class="shell header-inner">
+      <a class="brand" href="#topo" aria-label="Clima Certo — início">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+          <path d="M7 10h14M7 14h10M7 18h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="21" cy="18" r="2" fill="currentColor"/>
+        </svg>
+        <span class="brand-word">Clima Certo</span>
+      </a>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#servicos">Peças &amp; Serviços</a>
+        <a href="#termica">Experiência Térmica</a>
+        <a href="#planos">Planos</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost header-cta" href="#simulador">Agendar visita</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="menu-mobile" id="menu-mobile" hidden>
+      <nav aria-label="Navegação móvel">
+        <a href="#servicos">Peças &amp; Serviços</a>
+        <a href="#termica">Experiência Térmica</a>
+        <a href="#planos">Planos</a>
+        <a class="menu-cta" href="#simulador">Agendar visita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="act act-1" id="servicos" aria-labelledby="act1-title">
+      <div class="stage" id="stage">
+        <div class="stage-canvas" id="scene-wrap">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="annotations" aria-hidden="true">
+            <div class="annotation" data-annotation="0"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">CONJUNTO · SPLIT INVERTER 9.000 BTU</span></div>
+            <div class="annotation" data-annotation="1"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">DISPLAY · 21 °C / MODO ECO</span></div>
+            <div class="annotation" data-annotation="2"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">FILTRO HEPA · DUPLA CAMADA</span></div>
+            <div class="annotation" data-annotation="3"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">SERPENTINA · COBRE / ALUMÍNIO</span></div>
+            <div class="annotation" data-annotation="4"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">PLACA INVERTER · IPM</span></div>
+            <div class="annotation" data-annotation="5"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">PMOC · 6 VISITAS POR ANO</span></div>
+          </div>
+          <div class="stage-fallback" id="stage-fallback">
+            <svg viewBox="0 0 560 360" role="img" aria-label="Desenho técnico de um Split Inverter aberto, com painel, filtros, serpentina e turbina">
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="70" y="98" width="420" height="132" rx="14" stroke-width="1.2" opacity=".5"/>
+                <path d="M82 98h396a12 12 0 0 1 12 12v10H70v-10a12 12 0 0 1 12-12Z" opacity=".8"/>
+                <path d="M96 150h150M96 162h96" opacity=".45"/>
+                <rect x="268" y="146" width="54" height="20" rx="3" opacity=".9"/>
+                <path d="M361 132h104M361 200h104" opacity=".5"/>
+                <g opacity=".8">
+                  <path d="M96 192h156"/>
+                  <path d="M110 184v16M126 184v16M142 184v16M158 184v16M174 184v16M190 184v16M206 184v16M222 184v16M238 184v16"/>
+                </g>
+                <circle cx="300" cy="192" r="27" opacity=".8"/>
+                <circle cx="300" cy="192" r="7" opacity=".8"/>
+                <path d="M300 165v-6M300 219v6M273 192h-6M327 192h6M281 173l-4-4M323 215l4 4M281 211l-4 4M323 169l4-4" opacity=".7"/>
+                <rect x="368" y="166" width="66" height="46" rx="3" opacity=".7"/>
+                <path d="M374 172h54M374 180h54M374 188h30M374 196h42M374 204h22" opacity=".5"/>
+                <path d="M76 118H52v96h24" opacity=".35"/>
+                <path d="M490 150h30v32h-30" opacity=".35"/>
+              </g>
+              <g fill="currentColor" opacity=".75" font-family="monospace" font-size="8" letter-spacing="1">
+                <text x="70" y="86">PAINEL FRONTAL</text>
+                <text x="96" y="242">FILTRO HEPA</text>
+                <text x="258" y="242">TURBINA</text>
+                <text x="368" y="230">PLACA IPM</text>
+                <text x="424" y="86">21 °C</text>
+              </g>
+            </svg>
+            <p class="fallback-note">Visualização 3D indisponível neste navegador. Role para conhecer as seis etapas.</p>
+          </div>
+        </div>
+
+        <div class="stage-ui shell">
+          <div class="stage-copy">
+            <p class="eyebrow"><span class="eyebrow-rule"></span>Clima Certo · manutenção de split</p>
+            <h1 id="act1-title">Manutenção que se vê por dentro.</h1>
+            <p class="stage-lede">Seis etapas com o aparelho aberto. Role para desmontar um Split Inverter e ver onde o conforto se perde — e como a gente devolve.</p>
+
+            <div class="service-copy" id="service-copy">
+              <article class="service is-active" data-service="0">
+                <p class="service-index"><span>01</span> Instalação</p>
+                <h2>O conforto começa antes do primeiro grau.</h2>
+                <p>Carga térmica calculada, tubulação dimensionada e fixação certificada. Um Split bem instalado trabalha menos para entregar o mesmo ar.</p>
+                <p class="service-scope">Carga térmica <i>/</i> Tubulação <i>/</i> Fixação</p>
+              </article>
+              <article class="service" data-service="1">
+                <p class="service-index"><span>02</span> Diagnóstico</p>
+                <h2>Primeiro medir. Depois prometer.</h2>
+                <p>Pressão, corrente, vazão e delta térmico medidos no local. O laudo aponta a causa e o orçamento chega antes de qualquer peça sair da caixa.</p>
+                <p class="service-scope">Laudo técnico <i>/</i> Orçamento <i>/</i> Sem surpresa</p>
+              </article>
+              <article class="service" data-service="2">
+                <p class="service-index"><span>03</span> Higienização</p>
+                <h2>O que sai do filtro não volta para o pulmão.</h2>
+                <p>Duplo filtro HEPA, turbina e serpentina higienizados com produto certificado. Para casas, consultórios e salas onde o aparelho fica ligado o dia inteiro.</p>
+                <p class="service-scope">HEPA duplo <i>/</i> Bactericida <i>/</i> Antimofo</p>
+              </article>
+              <article class="service" data-service="3">
+                <p class="service-index"><span>04</span> Preventiva</p>
+                <h2>A serpentina não avisa. Ela cobra.</h2>
+                <p>Limpeza química da serpentina, dreno desobstruído e carga de gás conferida com balança. Plano mensal, trimestral ou semestral com checklist assinado.</p>
+                <p class="service-scope">Serpentina <i>/</i> Dreno <i>/</i> Gás</p>
+              </article>
+              <article class="service" data-service="4">
+                <p class="service-index"><span>05</span> Corretiva</p>
+                <h2>Placa, sensor ou gás: o Inverter conta a história.</h2>
+                <p>Leitura de erro na placa, teste de sensores e troca de componentes com peça original. Reparo com garantia de 90 dias e teste de carga no local.</p>
+                <p class="service-scope">Placa IPM <i>/</i> Sensores <i>/</i> Garantia 90 d</p>
+              </article>
+              <article class="service" data-service="5">
+                <p class="service-index"><span>06</span> PMOC</p>
+                <h2>Um contrato. Todos os aparelhos. O ano inteiro.</h2>
+                <p>PMOC com visitas programadas, relatórios digitais e prioridade de atendimento. Conformidade para empresas, clínicas e escolas — sem correr atrás de técnico.</p>
+                <p class="service-scope">Visitas <i>/</i> Relatório <i>/</i> Prioridade</p>
+              </article>
+            </div>
+          </div>
+
+          <nav class="stage-rail" aria-label="Etapas do serviço">
+            <button type="button" class="rail-step is-active" data-step="0" aria-current="step"><span class="rail-num">01</span><span class="rail-label">Instalação</span></button>
+            <button type="button" class="rail-step" data-step="1"><span class="rail-num">02</span><span class="rail-label">Diagnóstico</span></button>
+            <button type="button" class="rail-step" data-step="2"><span class="rail-num">03</span><span class="rail-label">Higienização</span></button>
+            <button type="button" class="rail-step" data-step="3"><span class="rail-num">04</span><span class="rail-label">Preventiva</span></button>
+            <button type="button" class="rail-step" data-step="4"><span class="rail-num">05</span><span class="rail-label">Corretiva</span></button>
+            <button type="button" class="rail-step" data-step="5"><span class="rail-num">06</span><span class="rail-label">PMOC</span></button>
+          </nav>
+
+          <div class="stage-foot">
+            <div class="stage-progress" aria-hidden="true">
+              <span data-seg="0"></span><span data-seg="1"></span><span data-seg="2"></span><span data-seg="3"></span><span data-seg="4"></span><span data-seg="5"></span>
+            </div>
+            <p class="stage-counter"><span id="stage-current">01</span> / 06</p>
+            <p class="stage-hint"><span class="hint-glyph" aria-hidden="true"></span>Role para abrir o aparelho</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="act act-2" id="termica" aria-labelledby="thermal-title">
+      <div class="thermal" id="thermal">
+        <div class="thermal-bg" aria-hidden="true"></div>
+        <div class="thermal-grid" aria-hidden="true"></div>
+
+        <div class="thermo" aria-hidden="true">
+          <p class="thermo-label">Temperatura do ar</p>
+          <p class="thermo-value"><span id="thermo-number">32.0</span><span class="thermo-unit">°C</span></p>
+          <div class="thermo-scale">
+            <span class="thermo-fill"></span>
+            <span class="thermo-marker" id="thermo-marker"></span>
+            <span class="thermo-tick thermo-tick-hot">32</span>
+            <span class="thermo-tick thermo-tick-mid">24</span>
+            <span class="thermo-tick thermo-tick-cool">21</span>
+          </div>
+          <p class="thermo-target">Alvo <span>21.0</span> °C</p>
+        </div>
+
+        <div class="thermal-panels shell">
+          <article class="thermal-panel is-active" data-thermal-panel="0">
+            <p class="eyebrow"><span class="eyebrow-rule"></span>O custo do silêncio</p>
+            <h2 id="thermal-title">Aparelho sem manutenção não para. Ele piora devagar.</h2>
+            <p class="thermal-lede">O ar continua saindo. Só que mais caro, mais úmido e mais sujo. Estes são os números típicos de um Split sem preventiva há doze meses.</p>
+            <dl class="stats">
+              <div class="stat"><dt>Consumo de energia</dt><dd>+18<span>%</span></dd></div>
+              <div class="stat"><dt>Capacidade de refrigeração</dt><dd>−12<span>%</span></dd></div>
+              <div class="stat"><dt>Carga microbiana no filtro</dt><dd>3,4<span>×</span></dd></div>
+            </dl>
+            <p class="footnote">Referências de mercado para um Split residencial de 9.000 BTU. Valores variam com uso, ambiente e tempo sem manutenção.</p>
+          </article>
+
+          <article class="thermal-panel" data-thermal-panel="1">
+            <p class="eyebrow"><span class="eyebrow-rule"></span>O método</p>
+            <h2>Três passos. Nenhum improviso.</h2>
+            <ol class="method">
+              <li>
+                <span class="method-num">01</span>
+                <h3>Diagnóstico</h3>
+                <p>Medição em quatro pontos e laudo com a causa provável. Você aprova o escopo antes.</p>
+              </li>
+              <li>
+                <span class="method-num">02</span>
+                <h3>Execução</h3>
+                <p>Checklist de 24 itens, peça original e teste de carga. O aparelho só sai do serviço funcionando.</p>
+              </li>
+              <li>
+                <span class="method-num">03</span>
+                <h3>Monitoramento</h3>
+                <p>Relatório digital com foto, delta térmico e próxima visita. O histórico fica com você.</p>
+              </li>
+            </ol>
+          </article>
+
+          <article class="thermal-panel thermal-panel-plans" data-thermal-panel="2" id="planos">
+            <p class="eyebrow"><span class="eyebrow-rule"></span>Planos</p>
+            <h2>Escolha pelo uso, não pelo preço.</h2>
+            <div class="plans">
+              <article class="plan">
+                <p class="plan-kicker">Residencial</p>
+                <p class="plan-price"><span>a partir de</span><strong>R$ 190</strong><em>/ visita</em></p>
+                <ul>
+                  <li>1 a 3 aparelhos</li>
+                  <li>Higienização inclusa</li>
+                  <li>Agenda em 48 h</li>
+                  <li>Checklist digital</li>
+                </ul>
+              </article>
+              <article class="plan plan-featured">
+                <p class="plan-kicker">Comercial &amp; clínicas</p>
+                <p class="plan-price"><span>a partir de</span><strong>R$ 260</strong><em>/ aparelho</em></p>
+                <ul>
+                  <li>Fluxo contínuo</li>
+                  <li>Produto bactericida</li>
+                  <li>Atendimento prioritário</li>
+                  <li>Laudo por ambiente</li>
+                </ul>
+              </article>
+              <article class="plan">
+                <p class="plan-kicker">PMOC</p>
+                <p class="plan-price"><span>a partir de</span><strong>R$ 340</strong><em>/ mês</em></p>
+                <ul>
+                  <li>Visitas programadas</li>
+                  <li>Relatório mensal</li>
+                  <li>Conformidade ANVISA</li>
+                  <li>Gestor dedicado</li>
+                </ul>
+              </article>
+            </div>
+            <p class="footnote">Valores de referência para demonstração. O orçamento final considera quantidade, acesso e estado do aparelho.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="act act-3" id="simulador" aria-labelledby="sim-title">
+      <div class="shell sim-grid">
+        <div class="sim-copy">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Agendamento</p>
+          <h2 id="sim-title">Monte a visita em 20 segundos.</h2>
+          <p class="sim-lede">Escolha o tipo de imóvel, quantos aparelhos e o serviço. A estimativa aparece na hora — sem cadastro e sem ligação.</p>
+
+          <form class="sim-form" id="sim-form" novalidate>
+            <fieldset class="field">
+              <legend>Tipo de imóvel</legend>
+              <div class="segmented seg-3" data-group="tipo">
+                <label class="seg"><input type="radio" name="tipo" value="residencial" checked /><span class="seg-body"><strong>Residencial</strong><em>Casa ou apartamento</em></span></label>
+                <label class="seg"><input type="radio" name="tipo" value="comercial" /><span class="seg-body"><strong>Comercial</strong><em>Loja ou escritório</em></span></label>
+                <label class="seg"><input type="radio" name="tipo" value="pmoc" /><span class="seg-body"><strong>Clínica / PMOC</strong><em>Ambiente crítico</em></span></label>
+              </div>
+            </fieldset>
+
+            <div class="field field-split">
+              <div>
+                <label class="field-label" for="qtd">Quantidade de aparelhos</label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" data-step="-1" aria-label="Diminuir quantidade">−</button>
+                  <input id="qtd" name="qtd" type="number" min="1" max="24" step="1" value="2" inputmode="numeric" />
+                  <button type="button" class="stepper-btn" data-step="1" aria-label="Aumentar quantidade">+</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="servico">Serviço</label>
+                <div class="select-wrap">
+                  <select id="servico" name="servico">
+                    <option value="higienizacao" selected>Higienização</option>
+                    <option value="preventiva">Preventiva</option>
+                    <option value="corretiva">Corretiva</option>
+                    <option value="instalacao">Instalação</option>
+                  </select>
+                  <svg class="select-arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Prioridade</legend>
+              <div class="segmented seg-3" data-group="prazo">
+                <label class="seg"><input type="radio" name="prazo" value="normal" checked /><span class="seg-body"><strong>Esta semana</strong><em>Agenda normal</em></span></label>
+                <label class="seg"><input type="radio" name="prazo" value="48h" /><span class="seg-body"><strong>Em 48 h</strong><em>Prioridade</em></span></label>
+                <label class="seg"><input type="radio" name="prazo" value="hoje" /><span class="seg-body"><strong>Hoje</strong><em>Emergência</em></span></label>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+
+        <aside class="sim-summary" aria-labelledby="summary-title">
+          <p class="summary-kicker" id="summary-title">Estimativa da visita</p>
+          <p class="summary-price" aria-live="polite"><span id="sum-min">R$ 420</span><span class="summary-dash">–</span><span id="sum-max">R$ 560</span></p>
+          <p class="summary-note">Faixa de referência, sem compromisso.</p>
+          <dl class="summary-rows">
+            <div><dt>Imóvel</dt><dd id="sum-tipo">Residencial</dd></div>
+            <div><dt>Aparelhos</dt><dd id="sum-qtd">2 unidades</dd></div>
+            <div><dt>Serviço</dt><dd id="sum-servico">Higienização</dd></div>
+            <div><dt>Tempo estimado</dt><dd id="sum-tempo">2 h a 3 h</dd></div>
+          </dl>
+          <button class="btn btn-primary summary-cta" type="button" id="sim-submit">Solicitar visita</button>
+          <p class="summary-demo" id="sim-status" role="status">Demonstração de portfólio. Nenhum pedido é enviado.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#topo" aria-label="Clima Certo — voltar ao início">
+          <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+            <path d="M7 10h14M7 14h10M7 18h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="21" cy="18" r="2" fill="currentColor"/>
+          </svg>
+          <span class="brand-word">Clima Certo</span>
+        </a>
+        <p>Manutenção de ar-condicionado<br />Split Inverter · Higienização · PMOC</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        <a href="#servicos">Peças &amp; Serviços</a>
+        <a href="#termica">Experiência Térmica</a>
+        <a href="#planos">Planos</a>
+        <a href="#simulador">Agendar visita</a>
+      </nav>
+      <div class="footer-note">
+        <p class="footer-demo">Demonstração de portfólio · Clima Certo</p>
+        <p>Projeto conceito. Nenhum serviço é contratado por este site.</p>
+        <p class="footer-year">© 2026 Clima Certo</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
 </body>
 </html>
