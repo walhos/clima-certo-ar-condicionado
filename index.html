@@ -62,14 +62,7 @@
         <div class="stage-canvas" id="scene-wrap">
           <canvas id="scene" aria-hidden="true"></canvas>
           <div class="stage-grid" aria-hidden="true"></div>
-          <div class="annotations" aria-hidden="true">
-            <div class="annotation" data-annotation="0"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">CONJUNTO · SPLIT INVERTER 9.000 BTU</span></div>
-            <div class="annotation" data-annotation="1"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">DISPLAY · 21 °C / MODO ECO</span></div>
-            <div class="annotation" data-annotation="2"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">FILTRO HEPA · DUPLA CAMADA</span></div>
-            <div class="annotation" data-annotation="3"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">SERPENTINA · COBRE / ALUMÍNIO</span></div>
-            <div class="annotation" data-annotation="4"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">PLACA INVERTER · IPM</span></div>
-            <div class="annotation" data-annotation="5"><span class="annotation-dot"></span><span class="annotation-line"></span><span class="annotation-text">PMOC · 6 VISITAS POR ANO</span></div>
-          </div>
+          <div class="stage-scrim" aria-hidden="true"></div>
           <div class="stage-fallback" id="stage-fallback">
             <svg viewBox="0 0 560 360" role="img" aria-label="Desenho técnico de um Split Inverter aberto, com painel, filtros, serpentina e turbina">
               <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -102,59 +95,60 @@
           </div>
         </div>
 
-        <div class="stage-ui shell">
-          <div class="stage-copy">
+        <div class="stage-ui">
+          <div class="stage-hero" id="stage-hero">
             <p class="eyebrow"><span class="eyebrow-rule"></span>Clima Certo · manutenção de split</p>
             <h1 id="act1-title">Manutenção que se vê por dentro.</h1>
-            <p class="stage-lede">Seis etapas com o aparelho aberto. Role para desmontar um Split Inverter e ver onde o conforto se perde — e como a gente devolve.</p>
+            <p class="stage-lede">Role para abrir o aparelho peça por peça.</p>
+            <p class="stage-scrollhint"><span class="hint-glyph" aria-hidden="true"></span>Role para abrir o aparelho</p>
+          </div>
 
-            <div class="service-copy" id="service-copy">
-              <article class="service is-active" data-service="0">
-                <p class="service-index"><span>01</span> Instalação</p>
-                <h2>O conforto começa antes do primeiro grau.</h2>
-                <p>Carga térmica calculada, tubulação dimensionada e fixação certificada. Um Split bem instalado trabalha menos para entregar o mesmo ar.</p>
-                <p class="service-scope">Carga térmica <i>/</i> Tubulação <i>/</i> Fixação</p>
-              </article>
-              <article class="service" data-service="1">
-                <p class="service-index"><span>02</span> Diagnóstico</p>
-                <h2>Primeiro medir. Depois prometer.</h2>
-                <p>Pressão, corrente, vazão e delta térmico medidos no local. O laudo aponta a causa e o orçamento chega antes de qualquer peça sair da caixa.</p>
-                <p class="service-scope">Laudo técnico <i>/</i> Orçamento <i>/</i> Sem surpresa</p>
-              </article>
-              <article class="service" data-service="2">
-                <p class="service-index"><span>03</span> Higienização</p>
-                <h2>O que sai do filtro não volta para o pulmão.</h2>
-                <p>Duplo filtro HEPA, turbina e serpentina higienizados com produto certificado. Para casas, consultórios e salas onde o aparelho fica ligado o dia inteiro.</p>
-                <p class="service-scope">HEPA duplo <i>/</i> Bactericida <i>/</i> Antimofo</p>
-              </article>
-              <article class="service" data-service="3">
-                <p class="service-index"><span>04</span> Preventiva</p>
-                <h2>A serpentina não avisa. Ela cobra.</h2>
-                <p>Limpeza química da serpentina, dreno desobstruído e carga de gás conferida com balança. Plano mensal, trimestral ou semestral com checklist assinado.</p>
-                <p class="service-scope">Serpentina <i>/</i> Dreno <i>/</i> Gás</p>
-              </article>
-              <article class="service" data-service="4">
-                <p class="service-index"><span>05</span> Corretiva</p>
-                <h2>Placa, sensor ou gás: o Inverter conta a história.</h2>
-                <p>Leitura de erro na placa, teste de sensores e troca de componentes com peça original. Reparo com garantia de 90 dias e teste de carga no local.</p>
-                <p class="service-scope">Placa IPM <i>/</i> Sensores <i>/</i> Garantia 90 d</p>
-              </article>
-              <article class="service" data-service="5">
-                <p class="service-index"><span>06</span> PMOC</p>
-                <h2>Um contrato. Todos os aparelhos. O ano inteiro.</h2>
-                <p>PMOC com visitas programadas, relatórios digitais e prioridade de atendimento. Conformidade para empresas, clínicas e escolas — sem correr atrás de técnico.</p>
-                <p class="service-scope">Visitas <i>/</i> Relatório <i>/</i> Prioridade</p>
-              </article>
-            </div>
+          <div class="callouts" id="callouts">
+            <article class="callout is-active" data-callout="0" data-side="left">
+              <span class="callout-pin" aria-hidden="true"></span>
+              <p class="callout-index"><span>01</span> Aparelho &amp; Instalação</p>
+              <h2>Instalação limpa e silenciosa</h2>
+              <p class="callout-body">Instalamos no ponto ideal, sem sujeira, para gelar rápido e gastar menos energia.</p>
+            </article>
+            <article class="callout" data-callout="1" data-side="right">
+              <span class="callout-pin" aria-hidden="true"></span>
+              <p class="callout-index"><span>02</span> Painel &amp; Sensores</p>
+              <h2>Diagnóstico antes de mexer</h2>
+              <p class="callout-body">Medimos temperatura, pressão e consumo e passamos o orçamento antes de qualquer serviço.</p>
+            </article>
+            <article class="callout" data-callout="2" data-side="left">
+              <span class="callout-pin" aria-hidden="true"></span>
+              <p class="callout-index"><span>03</span> Filtros de Ar</p>
+              <h2>Higienização profunda</h2>
+              <p class="callout-body">Removemos poeira, mofo e bactérias dos filtros para você respirar ar limpo de verdade.</p>
+            </article>
+            <article class="callout" data-callout="3" data-side="right">
+              <span class="callout-pin" aria-hidden="true"></span>
+              <p class="callout-index"><span>04</span> Serpentina &amp; Dreno</p>
+              <h2>Limpeza preventiva</h2>
+              <p class="callout-body">Limpamos a serpentina e o dreno para o ar voltar a gelar forte e a conta de luz cair.</p>
+            </article>
+            <article class="callout" data-callout="4" data-side="left">
+              <span class="callout-pin" aria-hidden="true"></span>
+              <p class="callout-index"><span>05</span> Turbina &amp; Placa</p>
+              <h2>Conserto com garantia</h2>
+              <p class="callout-body">Se parou de gelar, faz barulho ou dá erro no visor, reparamos placa e peças internas no local.</p>
+            </article>
+            <article class="callout" data-callout="5" data-side="right">
+              <span class="callout-pin" aria-hidden="true"></span>
+              <p class="callout-index"><span>06</span> Sistema Completo</p>
+              <h2>Cuidado contínuo (PMOC)</h2>
+              <p class="callout-body">Visitas programadas para casas, clínicas e empresas — aparelho limpo e sem surpresas.</p>
+            </article>
           </div>
 
           <nav class="stage-rail" aria-label="Etapas do serviço">
-            <button type="button" class="rail-step is-active" data-step="0" aria-current="step"><span class="rail-num">01</span><span class="rail-label">Instalação</span></button>
-            <button type="button" class="rail-step" data-step="1"><span class="rail-num">02</span><span class="rail-label">Diagnóstico</span></button>
-            <button type="button" class="rail-step" data-step="2"><span class="rail-num">03</span><span class="rail-label">Higienização</span></button>
-            <button type="button" class="rail-step" data-step="3"><span class="rail-num">04</span><span class="rail-label">Preventiva</span></button>
-            <button type="button" class="rail-step" data-step="4"><span class="rail-num">05</span><span class="rail-label">Corretiva</span></button>
-            <button type="button" class="rail-step" data-step="5"><span class="rail-num">06</span><span class="rail-label">PMOC</span></button>
+            <button type="button" class="rail-step is-active" data-step="0" aria-current="step" aria-label="Etapa 01 — Aparelho e instalação"><span class="rail-num">01</span><span class="rail-label">Aparelho e instalação</span></button>
+            <button type="button" class="rail-step" data-step="1" aria-label="Etapa 02 — Painel e sensores"><span class="rail-num">02</span><span class="rail-label">Painel e sensores</span></button>
+            <button type="button" class="rail-step" data-step="2" aria-label="Etapa 03 — Filtros de ar"><span class="rail-num">03</span><span class="rail-label">Filtros de ar</span></button>
+            <button type="button" class="rail-step" data-step="3" aria-label="Etapa 04 — Serpentina e dreno"><span class="rail-num">04</span><span class="rail-label">Serpentina e dreno</span></button>
+            <button type="button" class="rail-step" data-step="4" aria-label="Etapa 05 — Turbina e placa"><span class="rail-num">05</span><span class="rail-label">Turbina e placa</span></button>
+            <button type="button" class="rail-step" data-step="5" aria-label="Etapa 06 — Sistema completo e PMOC"><span class="rail-num">06</span><span class="rail-label">Sistema completo</span></button>
           </nav>
 
           <div class="stage-foot">

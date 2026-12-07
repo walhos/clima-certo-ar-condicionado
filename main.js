@@ -60,29 +60,34 @@ function initHeader() {
 
 function initHero() {
   const section = $('#servicos');
-  const services = $$('.service');
+  const callouts = $$('.callout');
   const rails = $$('.rail-step');
   const segments = $$('.stage-progress span');
-  const annotations = $$('.annotation');
   const counter = $('#stage-current');
   let current = -1;
+  let intro = null;
 
   const setStage = (index) => {
     const i = clamp(index, 0, 5);
     if (i === current) return;
     current = i;
-    services.forEach((el, k) => el.classList.toggle('is-active', k === i));
+    callouts.forEach((el, k) => el.classList.toggle('is-active', k === i));
     rails.forEach((el, k) => {
       el.classList.toggle('is-active', k === i);
       if (k === i) el.setAttribute('aria-current', 'step');
       else el.removeAttribute('aria-current');
     });
-    annotations.forEach((el, k) => el.classList.toggle('is-on', k === i));
     counter.textContent = String(i + 1).padStart(2, '0');
     section.dataset.stage = String(i);
   };
 
   const update = (progress) => {
+    const isIntro = progress < 0.05;
+    if (isIntro !== intro) {
+      intro = isIntro;
+      if (isIntro) section.dataset.intro = 'true';
+      else delete section.dataset.intro;
+    }
     setStage(Math.floor(progress * 6));
     for (let i = 0; i < segments.length; i += 1) {
       segments[i].style.setProperty('--fill', clamp(progress * 6 - i).toFixed(4));
@@ -822,6 +827,12 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   let openAmount = 0;
   let closedDistance = [];
   let openDistance = [];
+  const SIDE = ['left', 'right', 'left', 'right', 'left', 'right'];
+  const safeBox = { l: 0, r: 1, t: 0, b: 1 };
+  let wantX = 0;
+  let wantY = 0;
+  let viewX = 0;
+  let viewY = 0;
 
   const layoutParts = (open) => {
     for (const part of parts) {
@@ -865,12 +876,12 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
 
   const shotTarget = (index) => {
     const shot = SHOTS[clamp(index, 0, 5)];
-    const target = new THREE.Vector3(shot.t[0], shot.t[1], shot.t[2]);
-    if (window.innerWidth <= 980) target.y -= 0.34;
-    return target;
+    return new THREE.Vector3(shot.t[0], shot.t[1], shot.t[2]);
   };
 
-  const fitDistance = (index, corners, margin) => {
+  /* O card ocupa um dos lados; o aparelho é centralizado na área livre.
+     A margem é medida em NDC separadamente por eixo (o split é largo). */
+  const fitDistance = (index, corners, marginX, marginY) => {
     const shot = SHOTS[clamp(index, 0, 5)];
     const target = shotTarget(index);
     const dir = new THREE.Vector3(shot.p[0], shot.p[1], shot.p[2]).sub(target).normalize();
@@ -886,18 +897,54 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
         maxX = Math.max(maxX, Math.abs(ndc.x));
         maxY = Math.max(maxY, Math.abs(ndc.y));
       }
-      if (maxX <= margin && maxY <= margin) break;
+      if (maxX <= marginX && maxY <= marginY) break;
       distance *= 1.045;
     }
     return distance;
   };
 
+  /* Área livre da interface: o aparelho é enquadrado só nela.
+     Desktop reserva o card (um lado) e o rodapé; mobile reserva o topo e a faixa do callout. */
+  const readSafe = () => {
+    const w = Math.max(1, wrap.clientWidth);
+    const h = Math.max(1, wrap.clientHeight);
+    if (w > 980) {
+      const gutter = Math.max(20, Math.min(w * 0.05, 72));
+      const card = Math.min(340, w * 0.26);
+      const gap = 46;
+      const top = 92;
+      const bottom = h - 84;
+      if (SIDE[clamp(stage, 0, 5)] === 'left') {
+        safeBox.l = gutter + card + gap;
+        safeBox.r = w - gutter;
+      } else {
+        safeBox.l = gutter;
+        safeBox.r = w - gutter - card - gap;
+      }
+      safeBox.t = top;
+      safeBox.b = bottom;
+    } else {
+      safeBox.l = 14;
+      safeBox.r = w - 14;
+      safeBox.t = 92;
+      safeBox.b = h - Math.min(238, h * 0.3);
+    }
+    wantX = -((safeBox.l + safeBox.r) / 2 - w / 2);
+    wantY = -((safeBox.t + safeBox.b) / 2 - h / 2);
+  };
+
   const measureShots = () => {
+    readSafe();
+    const w = Math.max(1, wrap.clientWidth);
+    const h = Math.max(1, wrap.clientHeight);
+    const marginX = (safeBox.r - safeBox.l) / w;
+    const marginY = (safeBox.b - safeBox.t) / h;
+    camera.clearViewOffset();
     closedDistance = [];
     openDistance = [];
     for (let i = 0; i < SHOTS.length; i += 1) {
-      closedDistance[i] = fitDistance(i, CLOSED_CORNERS, 0.86);
-      openDistance[i] = fitDistance(i, OPEN_CORNERS, 0.86);
+      closedDistance[i] = fitDistance(i, CLOSED_CORNERS, marginX, marginY);
+      openDistance[i] = fitDistance(i, OPEN_CORNERS, marginX, marginY);
     }
   };
 
@@ -919,6 +966,20 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
     }
   };
 
+  const applyView = (dt) => {
+    if (reduceMotion) {
+      viewX = wantX;
+      viewY = wantY;
+    } else {
+      const k = 1 - Math.exp(-dt * 4.5);
+      viewX += (wantX - viewX) * k;
+      viewY += (wantY - viewY) * k;
+    }
+    const w = Math.max(1, wrap.clientWidth);
+    const h = Math.max(1, wrap.clientHeight);
+    camera.setViewOffset(w, h, viewX, viewY, w, h);
+  };
+
   const resize = () => {
     const w = Math.max(1, wrap.clientWidth);
     const h = Math.max(1, wrap.clientHeight);
@@ -926,6 +987,9 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     measureShots();
+    viewX = wantX;
+    viewY = wantY;
+    applyView(0);
     applyCamera(stage, true);
   };
 
@@ -949,6 +1013,7 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
     camera.position.lerp(desiredPos, damp);
     currentTarget.lerp(desiredTarget, damp);
     camera.lookAt(currentTarget);
+    applyView(dt);
 
     if (!reduceMotion) {
       root.position.y = Math.sin(clock.elapsedTime * 0.5) * 0.008;
@@ -989,7 +1054,10 @@ function buildScene(THREE, RoomEnvironment, RoundedBoxGeometry, canvas) {
   return {
     update(nextProgress, active, nextStage) {
       progress = nextProgress;
-      if (typeof nextStage === 'number') stage = nextStage;
+      if (typeof nextStage === 'number' && nextStage !== stage) {
+        stage = nextStage;
+        readSafe();
+      }
       activeScene = active;
     },
     dispose() {

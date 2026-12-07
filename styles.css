@@ -351,19 +351,11 @@ button {
   isolation: isolate;
 }
 
+/* O 3D ocupa a viewport inteira; a interface flutua por cima. */
 .stage-canvas {
   position: absolute;
-  inset-block: 0;
-  inset-inline-start: clamp(340px, 37%, 600px);
-  inset-inline-end: 0;
+  inset: 0;
   z-index: 1;
-}
-
-/* Reserva a coluna da rail: o modelo nunca fica sob as etapas clicáveis. */
-@media (min-width: 981px) {
-  .stage-canvas {
-    inset-inline-end: 268px;
-  }
 }
 
 #scene {
@@ -379,62 +371,19 @@ button {
   background-image:
     linear-gradient(to right, var(--hair) 1px, transparent 1px),
     linear-gradient(to bottom, var(--hair) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 58% 46%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(ellipse 80% 70% at 58% 46%, #000 0%, transparent 78%);
+  background-size: 74px 74px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 76% at 52% 46%, #000 0%, transparent 80%);
+  mask-image: radial-gradient(ellipse 88% 76% at 52% 46%, #000 0%, transparent 80%);
 }
 
-.annotations {
+/* Escurece só as bordas onde o texto se apoia; o centro do aparelho fica limpo. */
+.stage-scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
-}
-
-.annotation {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 0;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
-  white-space: nowrap;
-}
-
-.annotation.is-on {
-  opacity: 1;
-  transform: none;
-}
-
-.annotation[data-annotation="0"] { left: 16%; top: 24%; }
-.annotation[data-annotation="1"] { left: 52%; top: 18%; }
-.annotation[data-annotation="2"] { left: 30%; top: 62%; }
-.annotation[data-annotation="3"] { left: 20%; top: 70%; }
-.annotation[data-annotation="4"] { left: 60%; top: 40%; }
-.annotation[data-annotation="5"] { left: 44%; top: 22%; }
-
-.annotation-dot {
-  width: 5px;
-  height: 5px;
-  border: 1px solid var(--ice);
-  border-radius: 50%;
-  flex: none;
-}
-
-.annotation-line {
-  width: 34px;
-  height: 1px;
-  background: var(--ice);
-  opacity: 0.5;
-  flex: none;
-}
-
-.annotation-text {
-  padding-left: 10px;
+  background:
+    radial-gradient(ellipse 120% 94% at 50% 44%, transparent 56%, rgba(8, 11, 16, 0.6) 100%),
+    linear-gradient(to top, rgba(8, 11, 16, 0.78) 0%, rgba(8, 11, 16, 0.26) 15%, transparent 38%);
 }
 
 .stage-fallback {
@@ -476,189 +425,259 @@ button {
 }
 
 .stage-ui {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px;
-  grid-template-rows: 1fr auto;
-  height: 100%;
-  padding-top: calc(var(--header-h) + 40px);
-  padding-bottom: 28px;
   pointer-events: none;
 }
 
-.stage-copy {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: center;
-  width: 100%;
-  max-width: 460px;
+/* Abertura: título curto, uma linha e o convite ao scroll. */
+.stage-hero {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(92px, 15vh, 168px);
+  width: min(460px, 34vw);
+  opacity: 1;
   pointer-events: auto;
+  will-change: opacity, transform;
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
 }
 
-.stage-copy h1 {
-  margin-top: 22px;
+/* A abertura sai de cena assim que o aparelho começa a abrir. */
+.act-1:not([data-intro="true"]) .stage-hero {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.stage-hero h1 {
+  margin-top: 20px;
   font-family: var(--font-display);
-  font-size: clamp(38px, 3.5vw, 54px);
+  font-size: clamp(42px, 4.2vw, 66px);
   font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 0.99;
+  letter-spacing: -0.045em;
   color: var(--ink);
   text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(8, 11, 16, 0.9);
 }
 
 .stage-lede {
   margin-top: 18px;
-  max-width: 42ch;
-  font-size: 14px;
-  line-height: 1.65;
+  max-width: 36ch;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--ink-soft);
 }
 
-.service-copy {
-  position: relative;
-  margin-top: 34px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  min-height: 188px;
-}
-
-.service {
-  position: absolute;
-  inset: 24px 0 auto 0;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0s linear 0.4s;
-}
-
-.service.is-active {
-  position: relative;
-  inset: auto;
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
-}
-
-.service-index {
+.stage-scrollhint {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-top: 28px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
+  font-size: 9px;
   letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* Callouts: um card de vidro ao lado da peça em foco. */
+.callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.callout {
+  position: absolute;
+  top: 50%;
+  max-width: 340px;
+  padding: 20px 22px 21px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: linear-gradient(155deg, rgba(15, 21, 29, 0.9) 0%, rgba(8, 11, 16, 0.76) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(226, 232, 240, 0.05);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-50% + 14px));
+  transition: opacity 0.4s var(--ease), transform 0.5s var(--ease), visibility 0s linear 0.4s;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.callout.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%);
+  transition-delay: 0s;
+  pointer-events: auto;
+}
+
+.callout[data-side="left"] {
+  left: var(--gutter);
+}
+
+.callout[data-side="right"] {
+  right: var(--gutter);
+  top: auto;
+  bottom: clamp(84px, 12vh, 116px);
+  transform: translateY(14px);
+}
+
+.callout[data-side="right"].is-active {
+  transform: none;
+}
+
+/* No topo da experiência o título ocupa o palco; o callout 01 entra ao rolar. */
+.act-1[data-intro="true"] .callout[data-callout="0"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+.callout-index {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ice);
 }
 
-.service-index span {
+.callout-index span {
   color: var(--ink-dim);
 }
 
-.service h2 {
-  margin-top: 10px;
+.callout h2 {
+  margin-top: 9px;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -0.02em;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
 }
 
-.service > p:not(.service-index):not(.service-scope) {
-  margin-top: 10px;
-  max-width: 44ch;
+.callout-body {
+  margin-top: 8px;
   font-size: 13px;
-  line-height: 1.62;
+  line-height: 1.6;
   color: var(--ink-soft);
 }
 
-.service-scope {
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
+/* Ponto e linha apontando para a peça revelada. */
+.callout-pin {
+  position: absolute;
+  top: 30px;
+  right: -52px;
+  width: 52px;
+  height: 1px;
+  background: linear-gradient(to right, var(--line-strong), var(--ice));
 }
 
-.service-scope i {
-  margin-inline: 6px;
-  font-style: normal;
-  color: var(--ice);
-  opacity: 0.6;
+.callout-pin::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2.5px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--ice);
+  border-radius: 50%;
+  background: var(--bg);
 }
 
+.callout[data-side="right"] .callout-pin {
+  right: auto;
+  left: -52px;
+  background: linear-gradient(to left, var(--line-strong), var(--ice));
+}
+
+.callout[data-side="right"] .callout-pin::after {
+  right: auto;
+  left: -3px;
+}
+
+/* Rail discreta: só os números, na borda direita, fora do aparelho. */
 .stage-rail {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
+  position: absolute;
+  top: 50%;
+  right: clamp(14px, 1.8vw, 26px);
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-left: 26px;
+  padding: 10px 0 10px 10px;
   border-left: 1px solid var(--line);
   pointer-events: auto;
 }
 
 .rail-step {
+  position: relative;
   display: grid;
-  grid-template-columns: 28px 1fr;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
+  place-items: center;
+  width: 24px;
+  min-height: 34px;
   padding: 0;
-  text-align: left;
-  transition: color 0.3s var(--ease);
-}
-
-.rail-step:hover .rail-label,
-.rail-step.is-active .rail-label {
-  color: var(--ink);
+  color: var(--ink-dim);
 }
 
 .rail-num {
   font-family: var(--font-mono);
   font-size: 9px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--ink-dim);
   transition: color 0.3s var(--ease);
 }
 
+.rail-step:hover .rail-num,
 .rail-step.is-active .rail-num {
   color: var(--ice);
 }
 
-.rail-label {
-  position: relative;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.rail-step.is-active .rail-label {
-  color: var(--ink);
-}
-
-.rail-step.is-active .rail-label::before {
+.rail-step::before {
   content: "";
   position: absolute;
-  left: -34px;
+  left: -11px;
   top: 50%;
-  width: 26px;
+  width: 8px;
   height: 1px;
   background: var(--ice);
-  transform: translateY(-50%);
+  opacity: 0;
+  transform: translateY(-50%) scaleX(0.35);
+  transform-origin: left;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.rail-step.is-active::before {
+  opacity: 1;
+  transform: translateY(-50%) scaleX(1);
+}
+
+/* O rótulo segue disponível para leitores de tela. */
+.rail-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .stage-foot {
-  grid-column: 1 / -1;
-  grid-row: 2;
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 22px;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -1442,16 +1461,16 @@ button {
     gap: 22px;
   }
 
-  .stage-copy {
-    max-width: 400px;
+  .stage-hero {
+    width: min(410px, 38vw);
   }
 
-  .stage-copy h1 {
-    font-size: clamp(34px, 3.8vw, 46px);
+  .stage-hero h1 {
+    font-size: clamp(36px, 4vw, 52px);
   }
 
-  .stage-canvas {
-    inset-inline-start: 44%;
+  .callout {
+    max-width: 320px;
   }
 
   .thermo {
@@ -1469,61 +1488,88 @@ button {
     display: grid;
   }
 
-  /* Ato 1 compacto */
-  .stage-canvas {
-    inset: 0;
+  /* Ato 1: aparelho dominando os ~65% superiores; callout na faixa inferior. */
+  .stage-grid {
+    background-size: 54px 54px;
   }
 
-  .stage-ui {
-    display: block;
-    height: 100%;
-    padding-top: calc(var(--header-h) + 12px);
-    padding-bottom: 0;
+  .stage-scrim {
+    background:
+      radial-gradient(ellipse 140% 70% at 50% 30%, transparent 48%, rgba(8, 11, 16, 0.52) 100%),
+      linear-gradient(to top, rgba(8, 11, 16, 0.94) 0%, rgba(8, 11, 16, 0.62) 26%, transparent 46%);
   }
 
-  .stage-copy {
-    position: absolute;
-    inset: auto 0 74px 0;
+  .stage-hero,
+  .callout,
+  .callout[data-side="left"],
+  .callout[data-side="right"] {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: auto;
     max-width: none;
-    padding: 70px var(--gutter) 0;
-    background: linear-gradient(to top, var(--bg) 82%, transparent 100%);
+    transform: translateY(14px);
   }
 
-  .stage-copy h1 {
+  .stage-hero {
+    padding: 0;
+  }
+
+  .stage-hero h1 {
     margin-top: 12px;
-    font-size: clamp(30px, 6vw, 38px);
-    line-height: 1.03;
+    font-size: clamp(27px, 7.4vw, 33px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
   }
 
   .stage-lede {
+    margin-top: 10px;
+    max-width: none;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .stage-scrollhint {
+    margin-top: 12px;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  .stage-scrollhint .hint-glyph {
+    height: 16px;
+  }
+
+  .callout {
+    padding: 15px 16px 16px;
+    border-radius: 12px;
+    background: linear-gradient(160deg, rgba(15, 21, 29, 0.94) 0%, rgba(8, 11, 16, 0.84) 100%);
+  }
+
+  .callout.is-active,
+  .callout[data-side="right"].is-active {
+    transform: none;
+  }
+
+  .callout-pin {
     display: none;
   }
 
-  .service-copy {
-    margin-top: 18px;
-    padding-top: 16px;
-    min-height: 172px;
+  .callout-index {
+    font-size: 9px;
+    letter-spacing: 0.12em;
   }
 
-  .service {
-    inset: 16px 0 auto 0;
+  .callout h2 {
+    margin-top: 7px;
+    font-size: 19px;
+    line-height: 1.12;
   }
 
-  .service h2 {
-    margin-top: 8px;
-    font-size: 21px;
-    line-height: 1.14;
-  }
-
-  .service > p:not(.service-index):not(.service-scope) {
-    margin-top: 8px;
-    font-size: 12px;
-    line-height: 1.55;
-  }
-
-  .service-scope {
-    margin-top: 8px;
-    font-size: 8px;
+  .callout-body {
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.5;
   }
 
   .stage-rail {
@@ -1531,14 +1577,15 @@ button {
   }
 
   .stage-foot {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 0 var(--gutter) 18px;
-    gap: 14px;
+    left: 16px;
+    right: 16px;
+    top: calc(var(--header-h) + 8px);
+    bottom: auto;
+    gap: 12px;
   }
 
   .stage-progress {
-    width: 44%;
+    width: 46%;
   }
 
   .stage-hint {
@@ -1547,14 +1594,6 @@ button {
 
   .stage-counter {
     margin-left: auto;
-  }
-
-  .annotations {
-    display: none;
-  }
-
-  .stage-grid {
-    background-size: 56px 56px;
   }
 
   /* Ato 2 compacto */
@@ -1750,10 +1789,6 @@ button {
     display: none;
   }
 
-  .service > p:not(.service-index):not(.service-scope) {
-    -webkit-line-clamp: 2;
-  }
-
   .plan ul {
     grid-template-columns: 1fr 1fr;
   }
@@ -1764,22 +1799,25 @@ button {
 }
 
 @media (max-height: 720px) and (min-width: 981px) {
-  .stage-copy h1 {
-    font-size: 38px;
+  .stage-hero {
+    bottom: 84px;
+  }
+
+  .stage-hero h1 {
+    font-size: clamp(34px, 3.4vw, 48px);
   }
 
   .stage-lede {
     display: none;
   }
 
-  .service-copy {
-    margin-top: 22px;
-    padding-top: 18px;
-    min-height: 166px;
+  .callout {
+    max-width: 310px;
+    padding: 16px 18px 17px;
   }
 
-  .service h2 {
-    font-size: 21px;
+  .callout h2 {
+    font-size: 19px;
   }
 }
 

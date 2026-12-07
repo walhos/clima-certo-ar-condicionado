@@ -58,3 +58,29 @@
 - `prints/desktop-1440-thermal-hot.png` *(novo)*
 - `prints/mobile-375-hero.png`
 - `prints/mobile-375-exploded.png`
+
+## Ciclo 3 — Ato 1 em tela cheia, abertura limpa e callouts por peça
+- **Data:** 2026-12-07
+- **Origem:** rodada de build do Ciclo 2 pedida pelo chefe depois da correção dos 5 bugs visuais.
+- **Escopo:** o 3D do Ato 1 deixa de dividir a tela em coluna e passa a ocupar o viewport inteiro; o hero aparece só na abertura e cada peça ganha um callout flutuante com texto próprio. Ato 2 (transição térmica) e Ato 3 (simulador) permanecem intocados.
+
+### Entregue
+- **Palco full-viewport:** `#scene` como `position:absolute; inset:0` em `100vw × 100dvh` (canvas `1440×915` no desktop e `375×844` no mobile), com `.stage-scrim` e grade de fundo por cima do canvas em vez da divisão em duas colunas.
+- **Hero só na abertura:** `.stage-hero` com título curto + uma linha + indicação de scroll. `initHero()` marca `#servicos[data-intro="true"]` com `progress < 0.05`; fora do intro o hero vai a `opacity: 0` e `pointer-events: none`. O callout 01 também fica oculto no intro para a abertura ficar limpa.
+- **Callouts flutuantes:** 6 artigos `data-callout`/`data-side` em card glass escuro (340 px no desktop, full-width no mobile), com pin/linha indicadora no desktop. Textos por etapa: 01 Aparelho & Instalação — "Instalação limpa e silenciosa"; 02 Painel & Sensores — "Diagnóstico antes de mexer"; 03 Filtros de Ar — "Higienização profunda"; 04 Serpentina & Dreno — "Limpeza preventiva"; 05 Turbina & Placa — "Conserto com garantia"; 06 Sistema Completo — "Cuidado contínuo (PMOC)".
+- **Corpo em 2 linhas no mobile:** os textos de 02, 04 e 06 foram encurtados (sem perder o sentido) para eliminar a última linha órfã; os 6 callouts ficam com 1 linha de título + 2 linhas de corpo e `scrollHeight = clientHeight`.
+- **Enquadramento por área livre:** `readSafe()` reserva o card de um lado + rodapé no desktop e topo + faixa inferior no mobile; `fitDistance()` mede a caixa real das peças e `applyView()` aplica `camera.setViewOffset` com lerp, centralizando o modelo na área livre sem cortar peças.
+- **Rail discreta:** só números no desktop (label acessível em `sr-only`), oculta no mobile; rodapé do palco com contador `01 / 06` e progresso.
+- **Acessibilidade:** `noindex, nofollow` mantido, sem `innerHTML`, navegação por teclado no rail e textos alternativos preservados.
+
+### QA executado
+- **Desktop 1440×915:** `diagnostics = []`; `overflowX = 0`; canvas `1440×915`; no scroll 0 o hero está visível (`460×246` em `72,532`, opacidade 1) e o callout 01 oculto; no estágio 04 o hero está em `opacity 0` / `translateY(-10px)`, o callout ativo é `340×140` em `1028,665`, o modelo ocupa `x≈151–1017` (pin em `980–1017`) e `y 276–699`, sem tocar o card nem o rail.
+- **Mobile 375×844:** `clientWidth = 375`; `overflowX = 0`; canvas `375×844`; hero `343×140` na faixa inferior; aparelho nos ~65% superiores (`x 53–335`, `y 299–415` no estágio 04); callout ativo `343×118,7` em `y 707–826` (~14% da altura), 1 linha de título + 2 linhas de corpo, zero truncamento nos 6 estágios.
+- **Recaptura:** os 4 prints obrigatórios foram substituídos (`desktop-1440-hero`, `desktop-1440-exploded`, `mobile-375-hero`, `mobile-375-exploded`); `desktop-1440-thermal` e `desktop-1440-thermal-hot` permanecem do ciclo anterior.
+- **Escopo:** `git diff` restrito a `index.html` (Ato 1), `styles.css` (palco/callouts) e `main.js` (`initHero`, `readSafe`, `fitDistance`, `measureShots`, `applyView`, `resize`); Ato 2 e Ato 3 sem alteração.
+
+### Evidências (ignoradas no git)
+- `prints/desktop-1440-hero.png`
+- `prints/desktop-1440-exploded.png`
+- `prints/mobile-375-hero.png`
+- `prints/mobile-375-exploded.png`
